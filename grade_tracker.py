@@ -47,6 +47,9 @@ class Course:
                 raise InvalidEnrollment(student)
         self.students.append(student)
 
+    def __str__(self):
+        return f"{self.name}: {len(self.students)} students"
+
 
 class InvalidGrade(Exception):
     def __init__(self, grade, msg="grade must be between 0 to 100 inclusive"):
@@ -87,6 +90,10 @@ if __name__ == "__main__":
     student.add_grade("math", 90)
     student.add_grade("English", 75)
     student.add_grade("History", 100)
+
+    math = Course("Math")
+    math.enroll(student)
     print(student)
     print(student.course_average("Math"))
     print(student.overall_average())
+    print(math)
