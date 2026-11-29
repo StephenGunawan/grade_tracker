@@ -47,6 +47,11 @@ class Course:
                 raise InvalidEnrollment(student)
         self.students.append(student)
 
+    def report(self):
+        print(f"{self.name} report:")
+        for student in self.students:
+            print(f"{student.course_average(self.name)}")
+
     def __str__(self):
         return f"{self.name}: {len(self.students)} students"
 
@@ -97,3 +102,4 @@ if __name__ == "__main__":
     print(student.course_average("Math"))
     print(student.overall_average())
     print(math)
+    math.report()
