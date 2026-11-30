@@ -7,7 +7,7 @@ class Student:
 
     def add_grade(self, course, grade):
         if grade < 0 or grade > 100:
-            raise InvalidGrade(grade)
+            raise InvalidGrade("grades must be between 0 to 100 inclusive", grade)
         course_key = course.lower()
         self.grade_course.setdefault(course_key, []).append(grade)
 
@@ -19,6 +19,10 @@ class Student:
         return total_grade / len(self.grade_course[course_key])
 
     def overall_average(self):
+        if not self.grade_course:
+            raise InvalidGrade(
+                "overall average cannot be called on a student without grades"
+            )
         grade_count = 0
         total_grade = 0
         for course in self.grade_course:
@@ -56,8 +60,8 @@ class Course:
         return f"{self.name}: {len(self.students)} students"
 
 
-class InvalidGrade(Exception):
-    def __init__(self, grade, msg="grade must be between 0 to 100 inclusive"):
+class InvalidGrade(ValueError):
+    def __init__(self, msg, grade=None):
         self.grade = grade
         self.msg = msg
         super().__init__(self.msg)
