@@ -7,6 +7,10 @@ class Student:
         self.grade_course = {}
 
     def add_grade(self, course, grade):
+        if not course or not grade:
+            raise InvalidGrade(
+                "unable to add grade without both course and grade inputed"
+            )
         if grade < 0 or grade > 100:
             raise InvalidGrade("grades must be between 0 to 100 inclusive", grade)
         if not isinstance(grade, int):
