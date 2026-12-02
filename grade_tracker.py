@@ -13,6 +13,8 @@ class Student:
 
     def course_average(self, course):
         course_key = course.lower()
+        if course_key not in self.grade_course:
+            raise InvalidCourse(course_key)
         total_grade = 0
         for num in self.grade_course[course_key]:
             total_grade += num
