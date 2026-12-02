@@ -60,6 +60,9 @@ class Course:
         return f"{self.name}: {len(self.students)} students"
 
 
+# Custom Exceptions
+
+
 class InvalidGrade(ValueError):
     def __init__(self, msg, grade=None):
         self.grade = grade
@@ -80,6 +83,17 @@ class InvalidEnrollment(Exception):
         return f"{self.student} {self.msg}"
 
 
+class InvalidCourse(Exception):
+    def __init__(self, course, msg="student is not enrolled in course"):
+        self.course = course
+        self.msg = msg
+        super().__init__(self.msg)
+
+    def __str__(self):
+        return f"{self.course}: {self.course}"
+
+
+# Helper Functions
 def letter_grade(average):
     if average < 60:
         return "F"
