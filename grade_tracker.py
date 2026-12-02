@@ -1,5 +1,6 @@
 class Student:
     def __init__(self, name):
+        name.strip()
         if not name:
             raise ValueError("student name is empty")
         self.name = name
@@ -10,11 +11,11 @@ class Student:
             raise InvalidGrade("grades must be between 0 to 100 inclusive", grade)
         if not isinstance(grade, int):
             raise InvalidCourse("grade have to be a number", grade)
-        course_key = course.lower()
+        course_key = course.lower().strip()
         self.grade_course.setdefault(course_key, []).append(grade)
 
     def course_average(self, course):
-        course_key = course.lower()
+        course_key = course.lower().strip()
         if course_key not in self.grade_course:
             raise InvalidCourse(course_key)
         total_grade = 0
@@ -43,7 +44,7 @@ class Course:
     def __init__(self, name):
         if not name:
             raise ValueError("course name is empty")
-        self.name = name.lower()
+        self.name = name.lower().strip()
         self.students = []
 
     def enroll(self, student):
