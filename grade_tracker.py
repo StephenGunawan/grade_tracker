@@ -32,9 +32,10 @@ class Student:
             raise InvalidCourse(f"{self.name} is currently not enrolled in any courses")
         print(f"{self.name} current courses:")
         for course in self.grade_course:
-            print(course)
+            print(f" - {course}")
 
     def overall_average(self):
+        """Calculate and returns the student's average of every grade and current enrolled courses."""
         if not self.grade_course:
             raise InvalidGrade(
                 "overall average cannot be called on a student without grades"
@@ -137,3 +138,4 @@ if __name__ == "__main__":
     print(student.overall_average())
     print(math)
     math.report()
+    student.list_course()
