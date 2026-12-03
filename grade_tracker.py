@@ -1,9 +1,9 @@
 class Student:
     def __init__(self, name):
-        name.strip()
-        if not name:
+        input_name = name.strip()
+        if not input_name:
             raise ValueError("student name is empty")
-        self.name = name
+        self.name = input_name
         self.grade_course = {}
 
     def add_grade(self, course, grade):
