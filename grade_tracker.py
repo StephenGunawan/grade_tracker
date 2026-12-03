@@ -27,6 +27,13 @@ class Student:
             total_grade += num
         return total_grade / len(self.grade_course[course_key])
 
+    def list_course(self):
+        if not self.grade_course:
+            raise InvalidCourse(f"{self.name} is currently not enrolled in any courses")
+        print(f"{self.name} current courses:")
+        for course in self.grade_course:
+            print(course)
+
     def overall_average(self):
         if not self.grade_course:
             raise InvalidGrade(
@@ -93,7 +100,7 @@ class InvalidEnrollment(Exception):
 
 
 class InvalidCourse(Exception):
-    def __init__(self, course, msg="student is not enrolled in course"):
+    def __init__(self, msg="student is not enrolled in course", course=None):
         self.course = course
         self.msg = msg
         super().__init__(self.msg)
