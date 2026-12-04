@@ -1,6 +1,10 @@
+import pytest
+
 from grade_tracker import Student
 
 
 def test_student_name():
-    matthew = Student(" Matthew Border")
+    matthew = Student(" Matthew Border ")
     assert matthew.name == "Matthew Border"
+    with pytest.raises(ValueError):
+        Student("  ")
