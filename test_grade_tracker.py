@@ -10,3 +10,5 @@ def test_student_name():
         Student("  ")
     with pytest.raises(ValueError):
         Student("")
+    with pytest.raises(ValueError):
+        Student(1234567)
