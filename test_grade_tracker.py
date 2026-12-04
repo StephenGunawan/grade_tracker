@@ -8,3 +8,5 @@ def test_student_name():
     assert matthew.name == "Matthew Border"
     with pytest.raises(ValueError):
         Student("  ")
+    with pytest.raises(ValueError):
+        Student("")
