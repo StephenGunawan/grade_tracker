@@ -1,10 +1,8 @@
 class Student:
     def __init__(self, name):
         input_name = name.strip()
-        if not input_name or not isinstance(input_name, str):
-            raise ValueError(
-                "Invalid student name input must be a string and cannot be empty"
-            )
+        if not input_name:
+            raise ValueError("Invalid student name input cannot be empty")
         self.name = input_name
         self.grade_course = {}
 
