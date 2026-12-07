@@ -12,3 +12,9 @@ def test_student_name():
         Student("")
     with pytest.raises(AttributeError):
         Student(1234567)
+
+
+def test_add_grade():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    assert matt_georgy.grade_course == {"math": [75]}
