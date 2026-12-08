@@ -1,3 +1,6 @@
+import math
+
+
 class Student:
     def __init__(self, name):
         input_name = name.strip()
@@ -12,7 +15,11 @@ class Student:
             raise InvalidGrade(
                 "unable to add grade without both course and grade inputed"
             )
-        if not isinstance(grade, (int, float)):
+        if (
+            not isinstance(grade, (int, float))
+            or isinstance(grade, bool)
+            or math.isnan(grade)
+        ):
             raise InvalidGrade("grade have to be a number", grade)
         if grade < 0 or grade > 100:
             raise InvalidGrade("grades must be between 0 to 100 inclusive", grade)
@@ -125,7 +132,8 @@ def letter_grade(average):
         return "A"
 
 
-if __name__ == "__main__":
+# Localised Main
+def main():
     student = Student("Tony Stark")
     student.add_grade("Math", 85)
     student.add_grade("math", 90)
@@ -140,3 +148,7 @@ if __name__ == "__main__":
     print(math)
     math.report()
     student.list_course()
+
+
+if __name__ == "__main__":
+    main()
