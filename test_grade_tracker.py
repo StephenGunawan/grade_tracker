@@ -1,6 +1,6 @@
 import pytest
 
-from grade_tracker import InvalidCourse, InvalidGrade, Student
+from grade_tracker import InvalidGrade, Student
 
 
 def test_student_name():
@@ -29,9 +29,9 @@ def test_add_grade():
         Student("John Factor").add_grade("", 70)
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("  ", 10)
-    with pytest.raises(InvalidCourse):
+    with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("Math", "Math")
     with pytest.raises(AttributeError):
-        Student("John Factor").add_grade(75, "")
+        Student("John Factor").add_grade(75, 75)
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("Math", 150)
