@@ -33,5 +33,13 @@ def test_add_grade():
         Student("John Factor").add_grade("Math", "Math")
     with pytest.raises(AttributeError):
         Student("John Factor").add_grade(75, 75)
+    with pytest.raises(AttributeError):
+        Student("John Factor").add_grade(None, 75)
+    with pytest.raises(InvalidGrade):
+        Student("John Factor").add_grade("math", True)
+    with pytest.raises(InvalidGrade):
+        Student("John Factor").add_grade("math", float("nan"))
+    with pytest.raises(InvalidGrade):
+        Student("John Factor").add_grade("math", None)
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("Math", 150)
