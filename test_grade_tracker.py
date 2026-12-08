@@ -1,6 +1,6 @@
 import pytest
 
-from grade_tracker import InvalidGrade, Student
+from grade_tracker import InvalidCourse, InvalidGrade, Student
 
 
 def test_student_name():
@@ -18,7 +18,7 @@ def test_add_grade():
     matt_georgy = Student("Matt Georgy")
     matt_georgy.add_grade("Math", 75)
     assert matt_georgy.grade_course == {"math": [75]}
-    with pytest.raises(InvalidGrade):
+    with pytest.raises(InvalidCourse):
         Student("John Factor").add_grade("", "")
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("  ", 10)
