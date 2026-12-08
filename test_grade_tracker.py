@@ -23,6 +23,8 @@ def test_add_grade():
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("Math", "")
     with pytest.raises(InvalidGrade):
+        Student("John Factor").add_grade("", 70)
+    with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("  ", 10)
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("Math", 150)
