@@ -12,10 +12,10 @@ class Student:
             raise InvalidGrade(
                 "unable to add grade without both course and grade inputed"
             )
-        if grade < 0 or grade > 100:
-            raise InvalidGrade("grades must be between 0 to 100 inclusive", grade)
         if not isinstance(grade, int):
             raise InvalidCourse("grade have to be a number", grade)
+        if grade < 0 or grade > 100:
+            raise InvalidGrade("grades must be between 0 to 100 inclusive", grade)
         course_key = course.lower().strip()
         self.grade_course.setdefault(course_key, []).append(grade)
 
