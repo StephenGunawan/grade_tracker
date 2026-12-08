@@ -7,7 +7,8 @@ class Student:
         self.grade_course = {}
 
     def add_grade(self, course, grade):
-        if not course or not grade:
+        course_input = course.strip()
+        if not course_input or not grade:
             raise InvalidGrade(
                 "unable to add grade without both course and grade inputed"
             )
