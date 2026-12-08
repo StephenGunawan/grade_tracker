@@ -1,6 +1,6 @@
 import pytest
 
-from grade_tracker import InvalidGrade, Student
+from grade_tracker import InvalidCourse, InvalidGrade, Student
 
 
 def test_student_name():
@@ -50,3 +50,7 @@ def test_course_average():
     matt_georgy.add_grade("Math", 75)
     matt_georgy.add_grade("math ", 71.5)
     assert matt_georgy.course_average("Math") == 73.25
+    with pytest.raises(InvalidCourse):
+        matt_georgy.course_average("")
+    with pytest.raises(InvalidCourse):
+        matt_georgy.course_average("English")
