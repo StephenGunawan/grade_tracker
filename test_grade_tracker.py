@@ -43,3 +43,10 @@ def test_add_grade():
         Student("John Factor").add_grade("math", None)
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("Math", 150)
+
+
+def test_course_average():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    assert matt_georgy.course_average("Math") == 73.25
