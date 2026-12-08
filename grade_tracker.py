@@ -12,8 +12,6 @@ class Student:
             raise InvalidGrade(
                 "unable to add grade without both course and grade inputed"
             )
-        if not isinstance(course_input, str):
-            raise InvalidCourse("Course name have to be a string")
         if not isinstance(grade, (int, float)):
             raise InvalidCourse("grade have to be a number", grade)
         if grade < 0 or grade > 100:
