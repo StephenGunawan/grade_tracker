@@ -36,11 +36,7 @@ class Student:
         return total_grade / len(self.grade_course[course_key])
 
     def list_course(self):
-        if not self.grade_course:
-            raise InvalidCourse(f"{self.name} is currently not enrolled in any courses")
-        print(f"{self.name} current courses:")
-        for course in self.grade_course:
-            print(f" - {course}")
+        return list(self.grade_course)
 
     def overall_average(self):
         """Calculate and returns the student's average of every grade and current enrolled courses."""
