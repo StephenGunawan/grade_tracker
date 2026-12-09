@@ -70,20 +70,15 @@ def test_course_average():
         matt_georgy.course_average("English")
 
 
-def test_list_course(capsys):
+def test_list_course():
     matt_georgy = Student("Matt Georgy")
     matt_georgy.add_grade("Math", 75)
     matt_georgy.add_grade("math ", 71.5)
     matt_georgy.add_grade("English", 90)
     matt_georgy.add_grade("History", 77)
-    matt_georgy.list_course()
-    captured = capsys.readouterr()
-    assert (
-        captured.out
-        == "Matt Georgy current courses:\n - math\n - english\n - history\n"
-    )
-    with pytest.raises(InvalidCourse):
-        Student("Tony Stark").list_course()
+    tony_stark = Student("Tony Stark")
+    assert matt_georgy.list_course() == ["math", "english", "history"]
+    assert tony_stark.list_course() == []
 
 
 def test_overall_average():
