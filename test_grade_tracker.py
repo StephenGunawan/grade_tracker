@@ -65,5 +65,6 @@ def test_list_course(capsys):
     matt_georgy.list_course()
     captured = capsys.readouterr()
     assert (
-        captured.out == "Matt Georgy current courses:\n - math\n - english\n - history"
+        captured.out
+        == "Matt Georgy current courses:\n - math\n - english\n - history\n"
     )
