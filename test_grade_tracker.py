@@ -68,3 +68,5 @@ def test_list_course(capsys):
         captured.out
         == "Matt Georgy current courses:\n - math\n - english\n - history\n"
     )
+    with pytest.raises(InvalidCourse):
+        Student("Tony Start").list_course()
