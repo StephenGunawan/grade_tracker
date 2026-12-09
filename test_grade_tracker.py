@@ -69,7 +69,7 @@ def test_list_course(capsys):
         == "Matt Georgy current courses:\n - math\n - english\n - history\n"
     )
     with pytest.raises(InvalidCourse):
-        Student("Tony Start").list_course()
+        Student("Tony Stark").list_course()
 
 
 def test_overall_average():
@@ -79,3 +79,5 @@ def test_overall_average():
     matt_georgy.add_grade("English", 90)
     matt_georgy.add_grade("History", 77)
     assert matt_georgy.overall_average() == 78.375
+    with pytest.raises(InvalidGrade):
+        Student("Tony Stark").overall_average()
