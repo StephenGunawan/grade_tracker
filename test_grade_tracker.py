@@ -49,7 +49,7 @@ def test_course_average():
     matt_georgy = Student("Matt Georgy")
     matt_georgy.add_grade("Math", 75)
     matt_georgy.add_grade("math ", 71.5)
-    assert matt_georgy.course_average("Math") == 73.25
+    assert matt_georgy.course_average("   Math     ") == 73.25
     with pytest.raises(InvalidCourse):
         matt_georgy.course_average("")
     with pytest.raises(InvalidCourse):
