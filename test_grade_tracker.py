@@ -3,7 +3,7 @@ import pytest
 from grade_tracker import InvalidCourse, InvalidGrade, Student
 
 
-def test_student_name():
+def test_student_name(capsys):
     matthew = Student(" Matthew Border ")
     assert matthew.name == "Matthew Border"
     with pytest.raises(ValueError):
@@ -12,6 +12,18 @@ def test_student_name():
         Student("")
     with pytest.raises(AttributeError):
         Student(1234567)
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    matt_georgy.add_grade("English", 90)
+    matt_georgy.add_grade("History", 77)
+
+    print(matt_georgy)
+    captured = capsys.readouterr()
+    assert (
+        captured.out
+        == "Student Name: Matt Georgy \n Grades: {'math': [75, 71.5], 'english': [90], 'history': [77]}\n"
+    )
 
 
 def test_add_grade():
