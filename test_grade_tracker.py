@@ -37,7 +37,7 @@ def test_add_grade():
     assert robert_forger.grade_course == {"math": [71.5]}
     with pytest.raises(InvalidCourse):
         Student("John Factor").add_grade("", "")
-    with pytest.raises(InvalidCourse):
+    with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("Math", "")
     with pytest.raises(InvalidCourse):
         Student("John Factor").add_grade("", 70)
