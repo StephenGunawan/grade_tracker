@@ -1,6 +1,6 @@
 import pytest
 
-from grade_tracker import InvalidCourse, InvalidGrade, Student
+from grade_tracker import InvalidCourse, InvalidGrade, Student, letter_grade
 
 
 def test_student_name(capsys):
@@ -58,7 +58,7 @@ def test_add_grade():
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("math", 100.2)
     with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("math", float("inf"))
+        Student("John Factor").add_grade("math", float("nan"))
     with pytest.raises(InvalidGrade):
         Student("John Factor").add_grade("math", None)
     with pytest.raises(InvalidGrade):
@@ -96,3 +96,15 @@ def test_overall_average():
     assert matt_georgy.overall_average() == 78.375
     with pytest.raises(InvalidGrade):
         Student("Tony Stark").overall_average()
+
+
+# Test Helper Functions
+
+
+def test_letter_grade():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    matt_georgy.add_grade("English", 90)
+    matt_georgy.add_grade("History", 77)
+    assert letter_grade(matt_georgy.overall_average()) == "B"
