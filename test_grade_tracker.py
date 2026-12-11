@@ -21,7 +21,7 @@ def test_student_name():
 
     assert (
         str(matt_georgy)
-        == "Student Name: Matt Georgy \n Grades: {'math': [75, 71.5], 'english': [90, 90], 'history': [77]}\n"
+        == "Student Name: Matt Georgy \n Grades: {'math': [75, 71.5], 'english': [90, 90], 'history': [77]}"
     )
 
 
