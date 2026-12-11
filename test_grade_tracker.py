@@ -34,34 +34,30 @@ def test_add_grade():
     robert_forger.add_grade("math ", 71.5)
     assert matt_georgy.grade_course == {"math": [75, 0, 100]}
     assert robert_forger.grade_course == {"math": [71.5]}
-    with pytest.raises(InvalidCourse):
-        Student("John Factor").add_grade("", "")
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("Math", "")
-    with pytest.raises(InvalidCourse):
-        Student("John Factor").add_grade("", 70)
-    with pytest.raises(InvalidCourse):
-        Student("John Factor").add_grade("  ", 10)
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("Math", "Math")
-    with pytest.raises(AttributeError):
-        Student("John Factor").add_grade(75, 75)
-    with pytest.raises(AttributeError):
-        Student("John Factor").add_grade(None, 75)
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("math", True)
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("math", float("nan"))
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("math", -1)
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("math", 100.2)
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("math", float("nan"))
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("math", None)
-    with pytest.raises(InvalidGrade):
-        Student("John Factor").add_grade("Math", 150)
+
+
+@pytest.mark.parametrize(
+    "course, grade, expected",
+    [
+        ("", "", pytest.raises(InvalidCourse)),
+        ("Math", "", pytest.raises(InvalidGrade)),
+        ("", 70, pytest.raises(InvalidCourse)),
+        ("   ", 10, pytest.raises(InvalidCourse)),
+        ("Math", "Math", pytest.raises(InvalidGrade)),
+        (75, 75, pytest.raises(AttributeError)),
+        (None, 75, pytest.raises(AttributeError)),
+        ("math", True, pytest.raises(InvalidGrade)),
+        ("math", float("nan"), pytest.raises(InvalidGrade)),
+        ("math", -1, pytest.raises(InvalidGrade)),
+        ("math", 100.2, pytest.raises(InvalidGrade)),
+        ("math", float("inf"), pytest.raises(InvalidGrade)),
+        ("math", None, pytest.raises(InvalidGrade)),
+        ("math", 150, pytest.raises(InvalidGrade)),
+    ],
+)
+def test_bad_grades(course, grade, expected):
+    with expected:
+        assert Student("John Factor").add_grade(course, grade)
 
 
 def test_course_average():
