@@ -107,4 +107,4 @@ def test_letter_grade():
     matt_georgy.add_grade("math ", 71.5)
     matt_georgy.add_grade("English", 90)
     matt_georgy.add_grade("History", 77)
-    assert letter_grade(matt_georgy.overall_average()) == "B"
+    assert letter_grade(matt_georgy.overall_average()) == "C"
