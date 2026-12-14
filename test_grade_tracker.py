@@ -95,6 +95,18 @@ def test_list_course():
     assert tony_stark.list_course() == []
 
 
+def test_list_course_unchanged():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    matt_georgy.add_grade("English", 90)
+    matt_georgy.add_grade("History", 77)
+    assert matt_georgy.list_course() == ["math", "english", "history"]
+    courses = matt_georgy.list_course()
+    courses.append("science")
+    assert matt_georgy.list_course() == ["math", "english", "history"]
+
+
 def test_overall_average():
     matt_georgy = Student("Matt Georgy")
     matt_georgy.add_grade("Math", 75)
