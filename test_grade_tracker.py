@@ -6,12 +6,6 @@ from grade_tracker import InvalidCourse, InvalidGrade, Student, letter_grade
 def test_student_name():
     matthew = Student(" Matthew Border ")
     assert matthew.name == "Matthew Border"
-    with pytest.raises(ValueError):
-        Student("  ")
-    with pytest.raises(ValueError):
-        Student("")
-    with pytest.raises(AttributeError):
-        Student(1234567)
     matt_georgy = Student("Matt Georgy")
     matt_georgy.add_grade("Math", 75)
     matt_georgy.add_grade("math ", 71.5)
@@ -22,6 +16,15 @@ def test_student_name():
         str(matt_georgy)
         == "Student Name: Matt Georgy \n Grades: {'math': [75, 71.5], 'english': [90], 'history': [77]}"
     )
+
+
+def test_student_name_error():
+    with pytest.raises(ValueError):
+        Student("  ")
+    with pytest.raises(ValueError):
+        Student("")
+    with pytest.raises(AttributeError):
+        Student(1234567)
 
 
 def test_add_grade():
