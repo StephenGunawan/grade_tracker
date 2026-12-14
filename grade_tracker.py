@@ -113,16 +113,18 @@ class InvalidCourse(Exception):
 
 
 # Helper Functions
-def letter_grade(average):
-    if average < 60:
+def letter_grade(grade):
+    if grade > 100 or grade < 0:
+        raise InvalidGrade("grade cannot below 0 or above 100")
+    elif grade < 60:
         return "F"
-    elif average < 70:
+    elif grade < 70:
         return "D"
-    elif average < 80:
+    elif grade < 80:
         return "C"
-    elif average < 90:
+    elif grade < 90:
         return "B"
-    elif average <= 100:
+    elif grade <= 100:
         return "A"
 
 

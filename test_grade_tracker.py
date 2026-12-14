@@ -139,3 +139,9 @@ def test_letter_grade():
     matt_georgy.add_grade("English", 90)
     matt_georgy.add_grade("History", 77)
     assert letter_grade(matt_georgy.overall_average()) == "C"
+    assert letter_grade(99.99) == "A"
+    assert letter_grade(89.99) == "B"
+    with pytest.raises(InvalidGrade):
+        letter_grade(101)
+    with pytest.raises(InvalidGrade):
+        letter_grade(-1)
