@@ -60,6 +60,19 @@ def test_bad_grades(course, grade, expected):
         Student("John Factor").add_grade(course, grade)
 
 
+def test_course_list_remain_empty_after_bad_grade_input():
+    matt_georgy = Student("matt_georgy")
+    with pytest.raises(InvalidGrade):
+        matt_georgy.add_grade("math", 120)
+
+    assert matt_georgy.list_course() == []
+
+    with pytest.raises(InvalidCourse):
+        matt_georgy.add_grade("  ", 100)
+
+    assert matt_georgy.list_course() == []
+
+
 def test_course_average():
     matt_georgy = Student("Matt Georgy")
     matt_georgy.add_grade("Math", 75)
