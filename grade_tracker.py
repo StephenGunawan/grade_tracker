@@ -79,7 +79,7 @@ class Course:
         return f"{self.name}: {len(self.students)} students"
 
 
-# Custom Exceptions
+# Custom Exception
 
 
 class InvalidGrade(ValueError):
