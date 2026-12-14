@@ -16,12 +16,11 @@ def test_student_name():
     matt_georgy.add_grade("Math", 75)
     matt_georgy.add_grade("math ", 71.5)
     matt_georgy.add_grade("English", 90)
-    matt_georgy.add_grade("English", 90)
     matt_georgy.add_grade("History", 77)
 
     assert (
         str(matt_georgy)
-        == "Student Name: Matt Georgy \n Grades: {'math': [75, 71.5], 'english': [90, 90], 'history': [77]}"
+        == "Student Name: Matt Georgy \n Grades: {'math': [75, 71.5], 'english': [90], 'history': [77]}"
     )
 
 
@@ -34,6 +33,15 @@ def test_add_grade():
     robert_forger.add_grade("math ", 71.5)
     assert matt_georgy.grade_course == {"math": [75, 0, 100]}
     assert robert_forger.grade_course == {"math": [71.5]}
+
+
+def test_duplicated_grades_accepted():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade(" math", 0)
+    matt_georgy.add_grade("math ", 100)
+    matt_georgy.add_grade("math ", 75)
+    assert matt_georgy.grade_course == {"math": [75, 0, 100, 75]}
 
 
 @pytest.mark.parametrize(
