@@ -39,7 +39,7 @@ class Student:
     def overall_average(self):
         """Calculate and returns the student's average of every grade and current enrolled courses."""
         if not self.grade_course:
-            raise InvalidGrade(
+            raise NoGrades(
                 "overall average cannot be called on a student without grades"
             )
         grade_count = 0
@@ -109,7 +109,11 @@ class InvalidCourse(Exception):
         super().__init__(self.msg)
 
     def __str__(self):
-        return f"{self.course}: {self.course}"
+        return f"{self.course}: {self.msg}"
+
+
+class NoGrades(Exception):
+    pass
 
 
 # Helper Functions
