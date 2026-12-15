@@ -10,8 +10,8 @@ class Student:
         self.grade_course = {}
 
     def add_grade(self, course, grade):
-        course_input = course.strip()
-        if not course_input:
+        course_key = course.lower().strip()
+        if not course_key:
             raise InvalidCourse("unable to add grade without course is empty")
         if (
             not isinstance(grade, (int, float))
@@ -21,7 +21,6 @@ class Student:
             raise InvalidGrade("grade have to be a number", grade)
         if grade < 0 or grade > 100:
             raise InvalidGrade("grades must be between 0 to 100 inclusive", grade)
-        course_key = course.lower().strip()
         self.grade_course.setdefault(course_key, []).append(grade)
 
     def course_average(self, course):
