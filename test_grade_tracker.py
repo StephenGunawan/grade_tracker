@@ -1,6 +1,6 @@
 import pytest
 
-from grade_tracker import InvalidCourse, InvalidGrade, Student, letter_grade
+from grade_tracker import InvalidCourse, InvalidGrade, NoGrades, Student, letter_grade
 
 
 def test_student_name():
@@ -128,22 +128,37 @@ def test_overall_average():
     matt_georgy.add_grade("English", 90)
     matt_georgy.add_grade("History", 77)
     assert matt_georgy.overall_average() == pytest.approx(78.375)
-    with pytest.raises(InvalidGrade):
+    with pytest.raises(NoGrades):
         Student("Tony Stark").overall_average()
 
 
 # Test Helper Functions
 
 
-def test_letter_grade():
+@pytest.mark.parametrize(
+    "grade, expected",
+    [
+        (100, "A"),
+        (99.99, "A"),
+        (90, "A"),
+        (89.99, "B"),
+        (80, "B"),
+        (79.99, "C"),
+        (70, "C"),
+        (69.99, "D"),
+        (60, "D"),
+        (59.99, "F"),
+        (0, "F"),
+    ],
+)
+def test_letter_grade(grade, expected):
     matt_georgy = Student("Matt Georgy")
     matt_georgy.add_grade("Math", 75)
     matt_georgy.add_grade("math ", 71.5)
     matt_georgy.add_grade("English", 90)
     matt_georgy.add_grade("History", 77)
     assert letter_grade(matt_georgy.overall_average()) == "C"
-    assert letter_grade(99.99) == "A"
-    assert letter_grade(89.99) == "B"
+    assert letter_grade(grade) == expected
     with pytest.raises(InvalidGrade):
         letter_grade(101)
     with pytest.raises(InvalidGrade):
