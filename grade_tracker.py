@@ -55,9 +55,10 @@ class Student:
 
 class Course:
     def __init__(self, name):
-        if not name:
+        name_input = name.lower().strip()
+        if not name_input:
             raise ValueError("course name is empty")
-        self.name = name.lower().strip()
+        self.name = name_input
         self.students = []
 
     def enroll(self, student):
