@@ -36,7 +36,7 @@ class Student:
         return list(self.grade_course)
 
     def overall_average(self):
-        """Calculate and returns the student's average of every grade and current enrolled courses."""
+        """Pools every grade and current enrolled courses then calculate and return the average."""
         if not self.grade_course:
             raise NoGrades(
                 "overall average cannot be called on a student without grades"
