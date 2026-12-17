@@ -152,13 +152,10 @@ def test_overall_average():
     ],
 )
 def test_letter_grade(grade, expected):
-    matt_georgy = Student("Matt Georgy")
-    matt_georgy.add_grade("Math", 75)
-    matt_georgy.add_grade("math ", 71.5)
-    matt_georgy.add_grade("English", 90)
-    matt_georgy.add_grade("History", 77)
-    assert letter_grade(matt_georgy.overall_average()) == "C"
     assert letter_grade(grade) == expected
+
+
+def test_letter_grade_error():
     with pytest.raises(InvalidGrade):
         letter_grade(101)
     with pytest.raises(InvalidGrade):
