@@ -59,24 +59,35 @@ class Course:
         if not name_input:
             raise ValueError("course name is empty")
         self.name = name_input
-        self.students = []
+        self.roster = []
 
     def enroll(self, student):
         if not student or not isinstance(student, Student):
             raise InvalidEnrollment(student, "enrollment need a student")
 
-        for person in self.students:
+        for person in self.roster:
             if student.name == person.name:
-                raise InvalidEnrollment(student)
-        self.students.append(student)
+                raise InvalidEnrollment(
+                    student, "student with the same name is already enrolled"
+                )
+        self.roster.append(student)
 
     def report(self):
         print(f"{self.name} report:")
-        for student in self.students:
+        for student in self.roster:
             print(f"{student.course_average(self.name)}")
 
+    def class_average(self):
+        if not self.roster:
+            raise NoStudentsEnrolled(f"There are no current students in {self.name}")
+
+        total_sum = 0
+        for student in self.roster:
+            total_sum += student.course_average(self.name)
+        return total_sum / len(self.roster)
+
     def __str__(self):
-        return f"{self.name}: {len(self.students)} students"
+        return f"{self.name}: {len(self.roster)} students"
 
 
 # Custom Exception
@@ -113,6 +124,10 @@ class InvalidCourse(Exception):
 
 
 class NoGrades(Exception):
+    pass
+
+
+class NoStudentsEnrolled(Exception):
     pass
 
 
