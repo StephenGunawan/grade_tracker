@@ -87,6 +87,17 @@ class Course:
             total_sum += student.course_average(self.name)
         return total_sum / len(self.roster)
 
+    def top_student(self):
+        if not self.roster:
+            raise NoStudentsEnrolled(f"There are no current students in {self.name}")
+
+        top = self.roster[0]
+        for student in self.roster:
+            if student.course_average(self.name) > top.course_average(self.name):
+                top = student
+
+        return top
+
     def __str__(self):
         return f"{self.name}: {len(self.roster)} students"
 
