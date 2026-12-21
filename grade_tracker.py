@@ -66,10 +66,10 @@ class Course:
             raise InvalidEnrollment(student, "enrollment need a student")
 
         for person in self.roster:
-            if student.name == person.name:
+            if student == person:
                 raise InvalidEnrollment(
                     student,
-                    f"student with the name '{student.name}' is already enrolled",
+                    f"student '{student.name}' is already enrolled",
                 )
         self.roster.append(student)
 
