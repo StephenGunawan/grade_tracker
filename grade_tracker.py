@@ -103,7 +103,7 @@ class Course:
 
         top = []
         for student, average in student_average:
-            if average == highest_grade:
+            if math.isclose(average, highest_grade):
                 top.append(student)
 
         return top
