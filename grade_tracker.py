@@ -106,6 +106,13 @@ class Course:
 
         return top
 
+    def remove_student(self, student):
+        if student not in self.roster:
+            raise StudentDoesNotExistInCourse(
+                "Student that does not exist in the course cannot be romoved"
+            )
+        self.roster.remove(student)
+
     def __str__(self):
         return f"{self.name}: {len(self.roster)} students"
 
@@ -148,6 +155,10 @@ class NoGrades(Exception):
 
 
 class NoStudentsEnrolled(Exception):
+    pass
+
+
+class StudentDoesNotExistInCourse(Exception):
     pass
 
 
