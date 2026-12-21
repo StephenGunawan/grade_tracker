@@ -62,7 +62,7 @@ class Course:
         self.roster = []
 
     def enroll(self, student):
-        if not student or not isinstance(student, Student):
+        if not isinstance(student, Student):
             raise InvalidEnrollment(student, "enrollment need a student")
 
         for person in self.roster:
