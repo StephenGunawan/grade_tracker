@@ -81,6 +81,9 @@ class Course:
             ]
         )
 
+    def current_students(self):
+        return list(self.roster)
+
     def class_average(self):
         """Calculate the course average by summing all students' course average for the current course and dividing by number of students"""
         if not self.roster:
