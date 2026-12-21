@@ -73,9 +73,12 @@ class Course:
         self.roster.append(student)
 
     def report(self):
-        print(f"{self.name} report:")
-        for student in self.roster:
-            print(f"{student.course_average(self.name)}")
+        return "Course Report:\n" + "\n".join(
+            [
+                f"  -{student.name}: {student.course_average(self.name)}"
+                for student in self.roster
+            ]
+        )
 
     def class_average(self):
         """Calculate the course average by pooling all students course average for the current course and dividing by number of students"""
@@ -177,6 +180,7 @@ def main():
     math.enroll(ella)
     print(math.class_average())
     print(math.top_student())
+    print(math.report())
 
 
 if __name__ == "__main__":
