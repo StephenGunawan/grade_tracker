@@ -1,8 +1,16 @@
 import pytest
 
-from grade_tracker import InvalidCourse, InvalidGrade, NoGrades, Student, letter_grade
+from grade_tracker import (
+    Course,
+    InvalidCourse,
+    InvalidGrade,
+    NoGrades,
+    Student,
+    letter_grade,
+)
 
 
+# Student class tests
 def test_student_name():
     matthew = Student(" Matthew Border ")
     assert matthew.name == "Matthew Border"
@@ -132,9 +140,13 @@ def test_overall_average():
         Student("Tony Stark").overall_average()
 
 
+# Course class tests
+def test_course_name():
+    math = Course("  Math")
+    assert math.name == "math"
+
+
 # Test Helper Functions
-
-
 @pytest.mark.parametrize(
     "grade, expected",
     [
