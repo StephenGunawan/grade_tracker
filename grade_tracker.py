@@ -94,14 +94,16 @@ class Course:
         if not self.roster:
             raise NoStudentsEnrolled(f"There are no current students in {self.name}")
 
-        top = [self.roster[0]]
-        for student in self.roster:
-            if student.course_average(self.name) > top[0].course_average(self.name):
-                while top:
-                    top.pop()
-                top.append(student)
+        student_average = []
 
-            elif student.course_average(self.name) == top[0].course_average(self.name):
+        for student in self.roster:
+            student_average.append((student, student.course_average(self.name)))
+
+        highest_grade = max(grade[1] for grade in student_average)
+
+        top = []
+        for student, average in student_average:
+            if average == highest_grade:
                 top.append(student)
 
         return top
