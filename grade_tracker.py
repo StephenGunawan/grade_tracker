@@ -81,7 +81,7 @@ class Course:
         )
 
     def class_average(self):
-        """Calculate the course average by pooling all students course average for the current course and dividing by number of students"""
+        """Calculate the course average by summing all students' course average for the current course and dividing by number of students"""
         if not self.roster:
             raise NoStudentsEnrolled(f"There are no current students in {self.name}")
 
