@@ -64,7 +64,10 @@ class Course:
     def enroll(self, student):
         if not isinstance(student, Student):
             raise InvalidEnrollment(student, "enrollment need a student")
-
+        if self.name not in student.list_course():
+            raise InvalidEnrollment(
+                student, "needs atleast one grade in the course to be enrolled"
+            )
         for person in self.roster:
             if student == person:
                 raise InvalidEnrollment(
@@ -74,9 +77,14 @@ class Course:
         self.roster.append(student)
 
     def report(self):
-        return "Course Report:\n" + "\n".join(
+        if not self.roster:
+            raise NoStudentsEnrolled(
+                f"There currently no students enrolled in {self.name}"
+            )
+
+        return f"{self.name} Report:\n" + "\n".join(
             [
-                f"  -{student.name}: {student.course_average(self.name)}"
+                f"  -{student.name}: {student.course_average(self.name):.2f}"
                 for student in self.roster
             ]
         )
