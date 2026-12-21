@@ -66,7 +66,7 @@ class Course:
             raise InvalidEnrollment(student, "enrollment need a student")
         if self.name not in student.list_course():
             raise InvalidEnrollment(
-                student, "needs atleast one grade in the course to be enrolled"
+                student, "needs at least one grade in the course to be enrolled"
             )
         for person in self.roster:
             if student == person:
@@ -123,7 +123,7 @@ class Course:
     def remove_student(self, student):
         if student not in self.roster:
             raise StudentDoesNotExistInCourse(
-                "Student that does not exist in the course cannot be romoved"
+                "Student that does not exist in the course cannot be removed"
             )
         self.roster.remove(student)
 
