@@ -146,15 +146,18 @@ def test_course_name():
     assert math.name == "math"
 
 
-def test_course_name_error():
-    with pytest.raises(ValueError):
-        Course("")
-    with pytest.raises(AttributeError):
-        Course(100)
-    with pytest.raises(AttributeError):
-        Course(True)
-    with pytest.raises(AttributeError):
-        Course(None)
+@pytest.mark.parametrize(
+    "name, expected",
+    [
+        ("", ValueError),
+        (100, AttributeError),
+        (True, AttributeError),
+        (None, AttributeError),
+    ],
+)
+def test_course_name_error(name, expected):
+    with pytest.raises(expected):
+        Course(name)
 
 
 # Test Helper Functions
