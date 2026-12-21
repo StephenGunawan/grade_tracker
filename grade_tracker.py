@@ -91,10 +91,15 @@ class Course:
         if not self.roster:
             raise NoStudentsEnrolled(f"There are no current students in {self.name}")
 
-        top = self.roster[0]
+        top = [self.roster[0]]
         for student in self.roster:
-            if student.course_average(self.name) > top.course_average(self.name):
-                top = student
+            if student.course_average(self.name) > top[0].course_average(self.name):
+                while top:
+                    top.pop()
+                top.append(student)
+
+            elif student.course_average(self.name) == top[0].course_average(self.name):
+                top.append(student)
 
         return top
 
@@ -161,20 +166,17 @@ def letter_grade(grade):
 
 # Localised Main
 def main():
-    student = Student("Tony Stark")
-    student.add_grade("Math", 85)
-    student.add_grade("math", 90)
-    student.add_grade("English", 75)
-    student.add_grade("History", 100)
+    tony = Student("Tony Stark")
+    ella = Student("Ella Snow")
+    tony.add_grade("math", 100)
+    ella.add_grade("  MAth", 70)
+    ella.add_grade("  Math", 75)
 
-    math = Course("Math")
-    math.enroll(student)
-    print(student)
-    print(student.course_average("Math"))
-    print(student.overall_average())
-    print(math)
-    math.report()
-    student.list_course()
+    math = Course(" Math")
+    math.enroll(tony)
+    math.enroll(ella)
+    print(math.class_average())
+    print(math.top_student())
 
 
 if __name__ == "__main__":
