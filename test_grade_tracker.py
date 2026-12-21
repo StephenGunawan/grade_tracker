@@ -160,6 +160,13 @@ def test_course_name_error(name, expected):
         Course(name)
 
 
+def test_course_roster():
+    math = Course("Math")
+    assert len(math.roster) == 0
+    math.enroll(Student("Matthew Gardner"))
+    assert len(math.roster) == 1
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
