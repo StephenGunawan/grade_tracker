@@ -3,6 +3,7 @@ import pytest
 from grade_tracker import (
     Course,
     InvalidCourse,
+    InvalidEnrollment,
     InvalidGrade,
     NoGrades,
     Student,
@@ -169,6 +170,13 @@ def test_course_roster():
     math.enroll(matthew)
     assert len(math.roster) == 1
     assert math.current_students() == [matthew]
+
+
+def test_enrollment_with_no_grades():
+    math = Course("Math")
+    matthew = Student("Matthew Gardner")
+    with pytest.raises(InvalidEnrollment):
+        math.enroll(matthew)
 
 
 # Test Helper Functions
