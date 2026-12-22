@@ -324,6 +324,15 @@ def test_report():
     )
 
 
+def test_str_course():
+    english = Course("English")
+    tony = student_builder("Tony Stark", [("english", 90.355)])
+    matthew = student_builder("Matthew Gardner", [("english", 100)])
+    english.enroll(tony)
+    english.enroll(matthew)
+    assert str(english) == "english: 2 students"
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
