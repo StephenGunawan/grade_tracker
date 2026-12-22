@@ -288,6 +288,15 @@ def test_top_student_empty_course():
         english.top_student()
 
 
+def test_remove_student():
+    english = Course("English")
+    tony = student_builder("Tony Stark", [("english", 90)])
+    english.enroll(tony)
+    assert english.current_students() == [tony]
+    english.remove_student(tony)
+    assert english.current_students() == []
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
