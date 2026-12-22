@@ -295,6 +295,7 @@ def test_remove_student():
     assert english.current_students() == [tony]
     english.remove_student(tony)
     assert english.current_students() == []
+    assert str(tony) == "Student Name: Tony Stark \n Grades: {'english': [90]}"
 
 
 # Test Helper Functions
