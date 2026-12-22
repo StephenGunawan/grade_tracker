@@ -179,6 +179,14 @@ def test_enrollment_with_no_grades():
         math.enroll(matthew)
 
 
+def test_enrollment_of_student_without_the_valid_course():
+    math = Course("Math")
+    john = Student("John Berkley")
+    john.add_grade("English", 100)
+    with pytest.raises(InvalidEnrollment):
+        math.enroll(john)
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
