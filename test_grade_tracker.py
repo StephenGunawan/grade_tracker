@@ -150,6 +150,7 @@ def test_course_name():
     "name, expected",
     [
         ("", ValueError),
+        ("    ", ValueError),
         (100, AttributeError),
         (True, AttributeError),
         (None, AttributeError),
@@ -163,8 +164,11 @@ def test_course_name_error(name, expected):
 def test_course_roster():
     math = Course("Math")
     assert len(math.roster) == 0
-    math.enroll(Student("Matthew Gardner"))
+    matthew = Student("Matthew Gardner")
+    matthew.add_grade("Math", 90)
+    math.enroll(matthew)
     assert len(math.roster) == 1
+    assert math.current_students() == [matthew]
 
 
 # Test Helper Functions
