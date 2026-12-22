@@ -187,6 +187,15 @@ def test_enrollment_of_student_without_the_valid_course():
         math.enroll(john)
 
 
+def test_duplicate_enrollment():
+    math = Course("Math")
+    matthew = Student("Matthew Gardner")
+    matthew.add_grade("math", 95)
+    math.enroll(matthew)
+    with pytest.raises(InvalidEnrollment):
+        math.enroll(matthew)
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
