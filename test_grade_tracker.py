@@ -6,6 +6,7 @@ from grade_tracker import (
     InvalidEnrollment,
     InvalidGrade,
     NoGrades,
+    NoStudentsEnrolled,
     Student,
     letter_grade,
 )
@@ -279,6 +280,12 @@ def test_top_student_with_only_one_student():
     tony = student_builder("Tony Stark", [("english", 90)])
     english.enroll(tony)
     assert english.top_student() == [tony]
+
+
+def test_top_student_empty_course():
+    english = Course("English")
+    with pytest.raises(NoStudentsEnrolled):
+        english.top_student()
 
 
 # Test Helper Functions
