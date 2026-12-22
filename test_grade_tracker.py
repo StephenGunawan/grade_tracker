@@ -196,6 +196,16 @@ def test_duplicate_enrollment():
         math.enroll(matthew)
 
 
+@pytest.mark.parametrize(
+    "input, expected",
+    [(None, InvalidEnrollment), ("Matthew Gardner", InvalidEnrollment)],
+)
+def test_empty_enrollment(input, expected):
+    math = Course("Math")
+    with pytest.raises(expected):
+        math.enroll(input)
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
