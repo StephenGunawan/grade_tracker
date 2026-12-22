@@ -142,6 +142,15 @@ def test_overall_average():
 
 
 # Course class tests
+
+
+def student_builder(name, grades):
+    student = Student(name)
+    for course, grade in grades:
+        student.add_grade(course, grade)
+    return student
+
+
 def test_course_name():
     math = Course("  Math")
     assert math.name == "math"
@@ -165,8 +174,7 @@ def test_course_name_error(name, expected):
 def test_course_roster():
     math = Course("Math")
     assert len(math.roster) == 0
-    matthew = Student("Matthew Gardner")
-    matthew.add_grade("Math", 90)
+    matthew = student_builder("Matthew Gardner", [("Math", 90)])
     math.enroll(matthew)
     assert len(math.roster) == 1
     assert math.current_students() == [matthew]
@@ -181,16 +189,14 @@ def test_enrollment_with_no_grades():
 
 def test_enrollment_of_student_without_the_valid_course():
     math = Course("Math")
-    john = Student("John Berkley")
-    john.add_grade("English", 100)
+    john = student_builder("John Berkley", [("English", 100)])
     with pytest.raises(InvalidEnrollment):
         math.enroll(john)
 
 
 def test_duplicate_enrollment():
     math = Course("Math")
-    matthew = Student("Matthew Gardner")
-    matthew.add_grade("math", 95)
+    matthew = student_builder("Matthew Gardner", [("math", 95)])
     math.enroll(matthew)
     with pytest.raises(InvalidEnrollment):
         math.enroll(matthew)
@@ -204,6 +210,15 @@ def test_empty_enrollment(input, expected):
     math = Course("Math")
     with pytest.raises(expected):
         math.enroll(input)
+
+
+def test_class_average():
+    math = Course("Math")
+    matthew = student_builder("Matthew Gardner", [("math", 100)])
+    tony = student_builder("Tony Stark", [("math", 80)])
+    math.enroll(matthew)
+    math.enroll(tony)
+    assert math.class_average() == 90
 
 
 # Test Helper Functions
