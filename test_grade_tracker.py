@@ -232,6 +232,48 @@ def test_class_average():
     assert english.class_average() == 75
 
 
+@pytest.mark.parametrize(
+    "name1, grades1, name2, grades2, expected",
+    [
+        (
+            "Tony",
+            [("english", 100)],
+            "Bob",
+            [("english", 90)],
+            ["Tony"],
+        ),
+        (
+            "Tony",
+            [("english", 90)],
+            "Bob",
+            [("english", 100)],
+            ["Bob"],
+        ),
+        (
+            "Tony",
+            [("english", 90)],
+            "Bob",
+            [("english", 90)],
+            ["Tony", "Bob"],
+        ),
+        (
+            "Tony",
+            [("english", 71.5), ("english", 70)],
+            "Bob",
+            [("english", 71.5), ("english", 70)],
+            ["Tony", "Bob"],
+        ),
+    ],
+)
+def test_top_student(name1, grades1, name2, grades2, expected):
+    english = Course("English")
+    tony = student_builder(name1, grades1)
+    bob = student_builder(name2, grades2)
+    english.enroll(tony)
+    english.enroll(bob)
+    assert [s.name for s in english.top_student()] == expected
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
