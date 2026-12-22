@@ -220,6 +220,17 @@ def test_class_average():
     math.enroll(tony)
     assert math.class_average() == 90
 
+    """ Test that ensures class average takes average of course average from student class method"""
+    english = Course("English")
+    bob = student_builder("Bob", [("english", 50)])
+    steve = student_builder(
+        "steve",
+        [("english", 100), ("english", 100), ("english", 100), ("english", 100)],
+    )
+    english.enroll(bob)
+    english.enroll(steve)
+    assert english.class_average() == 75
+
 
 # Test Helper Functions
 @pytest.mark.parametrize(
