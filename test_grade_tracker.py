@@ -312,6 +312,18 @@ def test_current_students_method():
     assert english.roster == [tony, matthew]
 
 
+def test_report():
+    english = Course("English")
+    tony = student_builder("Tony Stark", [("english", 90.355)])
+    matthew = student_builder("Matthew Gardner", [("english", 100)])
+    english.enroll(tony)
+    english.enroll(matthew)
+    assert (
+        english.report()
+        == "english Report:" + "\n  -Tony Stark: 90.36" + "\n  -Matthew Gardner: 100.00"
+    )
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
