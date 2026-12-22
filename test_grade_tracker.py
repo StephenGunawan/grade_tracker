@@ -274,6 +274,13 @@ def test_top_student(name1, grades1, name2, grades2, expected):
     assert [s.name for s in english.top_student()] == expected
 
 
+def test_top_student_with_only_one_student():
+    english = Course("English")
+    tony = student_builder("Tony Stark", [("english", 90)])
+    english.enroll(tony)
+    assert english.top_student() == [tony]
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
