@@ -298,6 +298,20 @@ def test_remove_student():
     assert str(tony) == "Student Name: Tony Stark \n Grades: {'english': [90]}"
 
 
+def test_current_students_method():
+    english = Course("English")
+    tony = student_builder("Tony Stark", [("english", 90)])
+    matthew = student_builder("Matthew Gardner", [("english", 100)])
+    english.enroll(tony)
+    english.enroll(matthew)
+
+    copy_list = english.current_students()
+    bob = student_builder("Bob", [("english", 75)])
+    copy_list.append(bob)
+    assert copy_list == [tony, matthew, bob]
+    assert english.roster == [tony, matthew]
+
+
 # Test Helper Functions
 @pytest.mark.parametrize(
     "grade, expected",
