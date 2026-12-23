@@ -142,10 +142,10 @@ class GradeBook:
             raise ValueError("Cannot add student without a name to a gradebook")
         if student_name in self.students:
             raise DuplicateStudent(
-                f"student with the name {student.name} already exist in the gradebook"
+                f"student with the name {student_name} already exist in the gradebook"
             )
 
-        self.students[student.name] = student
+        self.students[student_name] = Student(student_name)
 
 
 # Custom Exception
