@@ -139,6 +139,9 @@ class GradeBook:
     def list_students(self):
         return list(self._students)
 
+    def list_courses(self):
+        return list(self._courses)
+
     def add(self, student):
         student_name = student.strip()
         if not student_name:
