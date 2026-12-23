@@ -131,6 +131,12 @@ class Course:
         return f"{self.name}: {len(self.roster)} students"
 
 
+class GradeBook:
+    def __init__(self):
+        self.students = {}
+        self.courses = {}
+
+
 # Custom Exception
 
 
