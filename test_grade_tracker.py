@@ -8,6 +8,7 @@ from grade_tracker import (
     NoGrades,
     NoStudentsEnrolled,
     Student,
+    StudentDoesNotExistInCourse,
     letter_grade,
 )
 
@@ -331,6 +332,13 @@ def test_str_course():
     english.enroll(tony)
     english.enroll(matthew)
     assert str(english) == "english: 2 students"
+
+
+def test_remove_student_that_is_not_enrolled():
+    english = Course("English")
+    tony = student_builder("Tony Stark", [("english", 90.355)])
+    with pytest.raises(StudentDoesNotExistInCourse):
+        english.remove_student(tony)
 
 
 # Test Helper Functions
