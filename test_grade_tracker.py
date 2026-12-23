@@ -2,6 +2,7 @@ import pytest
 
 from grade_tracker import (
     Course,
+    GradeBook,
     InvalidCourse,
     InvalidEnrollment,
     InvalidGrade,
@@ -45,8 +46,8 @@ def test_add_grade():
     matt_georgy.add_grade("math ", 100)
     robert_forger = Student("Robert Forger")
     robert_forger.add_grade("math ", 71.5)
-    assert matt_georgy.grade_course == {"math": [75, 0, 100]}
-    assert robert_forger.grade_course == {"math": [71.5]}
+    assert matt_georgy._grade_course == {"math": [75, 0, 100]}
+    assert robert_forger._grade_course == {"math": [71.5]}
 
 
 def test_duplicated_grades_accepted():
@@ -55,7 +56,7 @@ def test_duplicated_grades_accepted():
     matt_georgy.add_grade(" math", 0)
     matt_georgy.add_grade("math ", 100)
     matt_georgy.add_grade("math ", 75)
-    assert matt_georgy.grade_course == {"math": [75, 0, 100, 75]}
+    assert matt_georgy._grade_course == {"math": [75, 0, 100, 75]}
 
 
 @pytest.mark.parametrize(
@@ -175,10 +176,10 @@ def test_course_name_error(name, expected):
 
 def test_course_roster():
     math = Course("Math")
-    assert len(math.roster) == 0
+    assert len(math._roster) == 0
     matthew = student_builder("Matthew Gardner", [("Math", 90)])
     math.enroll(matthew)
-    assert len(math.roster) == 1
+    assert len(math._roster) == 1
     assert math.current_students() == [matthew]
 
 
@@ -310,7 +311,7 @@ def test_current_students_method():
     bob = student_builder("Bob", [("english", 75)])
     copy_list.append(bob)
     assert copy_list == [tony, matthew, bob]
-    assert english.roster == [tony, matthew]
+    assert english._roster == [tony, matthew]
 
 
 def test_report():
@@ -339,6 +340,14 @@ def test_remove_student_that_is_not_enrolled():
     tony = student_builder("Tony Stark", [("english", 90.355)])
     with pytest.raises(StudentDoesNotExistInCourse):
         english.remove_student(tony)
+
+
+# Test GradeBook
+
+
+def test_add_student():
+    year_12 = GradeBook()
+    year_12.add("  Tony Stark   ")
 
 
 # Test Helper Functions

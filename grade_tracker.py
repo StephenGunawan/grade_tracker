@@ -7,7 +7,7 @@ class Student:
         if not input_name:
             raise ValueError("Invalid student name input cannot be empty")
         self.name = input_name
-        self.grade_course = {}
+        self._grade_course = {}
 
     def add_grade(self, course, grade):
         course_key = course.lower().strip()
@@ -21,36 +21,36 @@ class Student:
             raise InvalidGrade("grade have to be a number", grade)
         if grade < 0 or grade > 100:
             raise InvalidGrade("grades must be between 0 to 100 inclusive", grade)
-        self.grade_course.setdefault(course_key, []).append(grade)
+        self._grade_course.setdefault(course_key, []).append(grade)
 
     def course_average(self, course):
         course_key = course.lower().strip()
-        if course_key not in self.grade_course:
+        if course_key not in self._grade_course:
             raise InvalidCourse(course=course_key)
         total_grade = 0
-        for num in self.grade_course[course_key]:
+        for num in self._grade_course[course_key]:
             total_grade += num
-        return total_grade / len(self.grade_course[course_key])
+        return total_grade / len(self._grade_course[course_key])
 
     def list_course(self):
-        return list(self.grade_course)
+        return list(self._grade_course)
 
     def overall_average(self):
         """Pools every grade and current enrolled courses then calculate and return the average."""
-        if not self.grade_course:
+        if not self._grade_course:
             raise NoGrades(
                 "overall average cannot be called on a student without grades"
             )
         grade_count = 0
         total_grade = 0
-        for course in self.grade_course:
-            for grade in self.grade_course[course]:
+        for course in self._grade_course:
+            for grade in self._grade_course[course]:
                 total_grade += grade
                 grade_count += 1
         return total_grade / grade_count
 
     def __str__(self):
-        return f"Student Name: {self.name} \n Grades: {self.grade_course}"
+        return f"Student Name: {self.name} \n Grades: {self._grade_course}"
 
 
 class Course:
@@ -59,7 +59,7 @@ class Course:
         if not name_input:
             raise ValueError("course name is empty")
         self.name = name_input
-        self.roster = []
+        self._roster = []
 
     def enroll(self, student):
         if not isinstance(student, Student):
@@ -68,16 +68,16 @@ class Course:
             raise InvalidEnrollment(
                 student, "needs at least one grade in the course to be enrolled"
             )
-        for person in self.roster:
+        for person in self._roster:
             if student == person:
                 raise InvalidEnrollment(
                     student,
                     f"student '{student.name}' is already enrolled",
                 )
-        self.roster.append(student)
+        self._roster.append(student)
 
     def report(self):
-        if not self.roster:
+        if not self._roster:
             raise NoStudentsEnrolled(
                 f"There currently no students enrolled in {self.name}"
             )
@@ -85,30 +85,30 @@ class Course:
         return f"{self.name} Report:\n" + "\n".join(
             [
                 f"  -{student.name}: {student.course_average(self.name):.2f}"
-                for student in self.roster
+                for student in self._roster
             ]
         )
 
     def current_students(self):
-        return list(self.roster)
+        return list(self._roster)
 
     def class_average(self):
         """Calculate the course average by summing all students' course average for the current course and dividing by number of students"""
-        if not self.roster:
+        if not self._roster:
             raise NoStudentsEnrolled(f"There are no current students in {self.name}")
 
         total_sum = 0
-        for student in self.roster:
+        for student in self._roster:
             total_sum += student.course_average(self.name)
-        return total_sum / len(self.roster)
+        return total_sum / len(self._roster)
 
     def top_student(self):
-        if not self.roster:
+        if not self._roster:
             raise NoStudentsEnrolled(f"There are no current students in {self.name}")
 
         student_average = []
 
-        for student in self.roster:
+        for student in self._roster:
             student_average.append((student, student.course_average(self.name)))
 
         highest_grade = max(grade[1] for grade in student_average)
@@ -121,31 +121,31 @@ class Course:
         return top
 
     def remove_student(self, student):
-        if student not in self.roster:
+        if student not in self._roster:
             raise StudentDoesNotExistInCourse(
                 "Student that does not exist in the course cannot be removed"
             )
-        self.roster.remove(student)
+        self._roster.remove(student)
 
     def __str__(self):
-        return f"{self.name}: {len(self.roster)} students"
+        return f"{self.name}: {len(self._roster)} students"
 
 
 class GradeBook:
     def __init__(self):
-        self.students = {}
-        self.courses = {}
+        self._students = {}
+        self._courses = {}
 
     def add(self, student):
         student_name = student.strip()
         if not student_name:
             raise ValueError("Cannot add student without a name to a gradebook")
-        if student_name in self.students:
+        if student_name in self._students:
             raise DuplicateStudent(
                 f"student with the name {student_name} already exist in the gradebook"
             )
 
-        self.students[student_name] = Student(student_name)
+        self._students[student_name] = Student(student_name)
 
 
 # Custom Exception
@@ -153,12 +153,12 @@ class GradeBook:
 
 class InvalidGrade(ValueError):
     def __init__(self, msg, grade=None):
-        self.grade = grade
+        self._grade = grade
         self.msg = msg
         super().__init__(self.msg)
 
     def __str__(self):
-        return f"{self.grade} {self.msg}"
+        return f"{self._grade} {self.msg}"
 
 
 class InvalidEnrollment(Exception):
