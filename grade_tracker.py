@@ -182,6 +182,10 @@ class StudentDoesNotExistInCourse(Exception):
     pass
 
 
+class DuplicateStudent(Exception):
+    pass
+
+
 # Helper Functions
 def letter_grade(grade):
     if grade > 100 or grade < 0:
