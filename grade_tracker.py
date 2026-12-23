@@ -136,6 +136,17 @@ class GradeBook:
         self.students = {}
         self.courses = {}
 
+    def add(self, student):
+        student_name = student.strip()
+        if not student_name:
+            raise ValueError("Cannot add student without a name to a gradebook")
+        if student_name in self.students:
+            raise DuplicateStudent(
+                f"student with the name {student.name} already exist in the gradebook"
+            )
+
+        self.students[student.name] = student
+
 
 # Custom Exception
 
