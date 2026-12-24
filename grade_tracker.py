@@ -203,6 +203,10 @@ class DuplicateStudent(Exception):
     pass
 
 
+class StudentNotFound(Exception):
+    pass
+
+
 # Helper Functions
 def letter_grade(grade):
     if grade > 100 or grade < 0:
