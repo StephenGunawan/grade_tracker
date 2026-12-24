@@ -16,3 +16,9 @@ def test_add_error():
         year_12.add("")
     with pytest.raises(DuplicateStudent):
         year_12.add("Tony Stark")
+
+
+def test_find():
+    year_12 = GradeBook()
+    year_12.add("  Tony Stark   ")
+    assert str(year_12.find("Tony Stark")) == "Student Name: Tony Stark \n Grades: {}"
