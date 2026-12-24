@@ -1,0 +1,133 @@
+import pytest
+
+from grade_tracker import InvalidCourse, InvalidGrade, NoGrades, Student
+
+
+# Student class tests
+def test_student_name():
+    matthew = Student(" Matthew Border ")
+    assert matthew.name == "Matthew Border"
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    matt_georgy.add_grade("English", 90)
+    matt_georgy.add_grade("History", 77)
+
+    assert (
+        str(matt_georgy)
+        == "Student Name: Matt Georgy \n Grades: {'math': [75, 71.5], 'english': [90], 'history': [77]}"
+    )
+
+
+def test_student_name_error():
+    with pytest.raises(ValueError):
+        Student("  ")
+    with pytest.raises(ValueError):
+        Student("")
+    with pytest.raises(AttributeError):
+        Student(1234567)
+
+
+def test_add_grade():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade(" math", 0)
+    matt_georgy.add_grade("math ", 100)
+    robert_forger = Student("Robert Forger")
+    robert_forger.add_grade("math ", 71.5)
+    assert matt_georgy._grade_course == {"math": [75, 0, 100]}
+    assert robert_forger._grade_course == {"math": [71.5]}
+
+
+def test_duplicated_grades_accepted():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade(" math", 0)
+    matt_georgy.add_grade("math ", 100)
+    matt_georgy.add_grade("math ", 75)
+    assert matt_georgy._grade_course == {"math": [75, 0, 100, 75]}
+
+
+@pytest.mark.parametrize(
+    "course, grade, expected",
+    [
+        ("", "", InvalidCourse),
+        ("Math", "", InvalidGrade),
+        ("", 70, InvalidCourse),
+        ("   ", 10, InvalidCourse),
+        ("Math", "Math", InvalidGrade),
+        (75, 75, AttributeError),
+        (None, 75, AttributeError),
+        ("math", True, InvalidGrade),
+        ("math", float("nan"), InvalidGrade),
+        ("math", -1, InvalidGrade),
+        ("math", 100.2, InvalidGrade),
+        ("math", float("inf"), InvalidGrade),
+        ("math", None, InvalidGrade),
+        ("math", 150, InvalidGrade),
+    ],
+)
+def test_bad_grades(course, grade, expected):
+    with pytest.raises(expected):
+        Student("John Factor").add_grade(course, grade)
+
+
+def test_course_list_remain_empty_after_bad_grade_input():
+    matt_georgy = Student("matt_georgy")
+    with pytest.raises(InvalidGrade):
+        matt_georgy.add_grade("math", 120)
+
+    assert matt_georgy.list_course() == []
+
+    with pytest.raises(InvalidCourse):
+        matt_georgy.add_grade("  ", 100)
+
+    assert matt_georgy.list_course() == []
+
+
+def test_course_average():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    tony_stark = Student("Tony Stark")
+    tony_stark.add_grade("english", 90)
+    assert matt_georgy.course_average("   Math     ") == pytest.approx(73.25)
+    assert tony_stark.course_average("english") == 90
+    with pytest.raises(InvalidCourse):
+        matt_georgy.course_average("")
+    with pytest.raises(InvalidCourse):
+        matt_georgy.course_average("English")
+
+
+def test_list_course():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    matt_georgy.add_grade("English", 90)
+    matt_georgy.add_grade("History", 77)
+    tony_stark = Student("Tony Stark")
+    assert matt_georgy.list_course() == ["math", "english", "history"]
+    assert tony_stark.list_course() == []
+
+
+def test_list_course_unchanged():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    matt_georgy.add_grade("English", 90)
+    matt_georgy.add_grade("History", 77)
+    assert matt_georgy.list_course() == ["math", "english", "history"]
+    courses = matt_georgy.list_course()
+    courses.append("science")
+    assert matt_georgy.list_course() == ["math", "english", "history"]
+
+
+def test_overall_average():
+    matt_georgy = Student("Matt Georgy")
+    matt_georgy.add_grade("Math", 75)
+    matt_georgy.add_grade("math ", 71.5)
+    matt_georgy.add_grade("English", 90)
+    matt_georgy.add_grade("History", 77)
+    assert matt_georgy.overall_average() == pytest.approx(78.375)
+    with pytest.raises(NoGrades):
+        Student("Tony Stark").overall_average()
