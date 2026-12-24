@@ -153,6 +153,13 @@ class GradeBook:
 
         self._students[student_name] = Student(student_name)
 
+    def find(self, student):
+        student_name = student.strip()
+        if student_name not in self._students:
+            raise StudentNotFound
+
+        return self._students[student_name]
+
 
 # Custom Exception
 
