@@ -22,6 +22,10 @@ def test_find():
     year_12 = GradeBook()
     year_12.add("  Tony Stark   ")
     assert str(year_12.find("Tony Stark")) == "Student Name: Tony Stark \n Grades: {}"
+    assert (
+        str(year_12.find("    Tony Stark    "))
+        == "Student Name: Tony Stark \n Grades: {}"
+    )
 
 
 def test_find_error():
